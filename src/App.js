@@ -57,14 +57,14 @@ export default function Portfolio() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setLoaded(true), 900);
+    const frame = window.requestAnimationFrame(() => setLoaded(true));
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
       setShowTop(window.scrollY > 480);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
@@ -177,16 +177,16 @@ export default function Portfolio() {
           <div className="project-grid">
             {PROJECTS.map((project, index) => (
               <article className="project-card rev" key={project.title}>
-                <div className="project-preview" style={{ "--accent": project.accent }}>
-                  <div className="preview-grid" />
-                  <div className="preview-window"><div className="preview-bar"><i /><i /><i /></div><div className="preview-content"><span>{project.icon}</span><strong>{project.title}</strong><small>{project.subtitle}</small></div></div>
+                {project.live && <a className="project-card-link" href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live website in a new tab`} />}
+                <div className="project-preview">
+                  <img className="project-preview-image" src={project.preview} alt={`${project.title} application interface preview`} loading="lazy" decoding="async" />
                   <span className="project-number">0{index + 1}</span>
                 </div>
                 <div className="project-body"><div className="project-title-row"><div><p>{project.subtitle}</p><h3>{project.title}</h3></div><span className="project-status">{project.live ? "LIVE" : "SOURCE"}</span></div>
                   <ul className="project-features">{project.features.slice(0, 4).map((feature) => <li key={feature}>{feature}</li>)}</ul>
                   <div className="project-tech">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
                   <div className="project-actions">
-                    {project.live ? <a className="project-live" href={project.live} target="_blank" rel="noreferrer">Live demo <span>↗</span></a> : <span className="project-private">Private / unavailable</span>}
+                    {project.live ? <a className="project-live" href={project.live} target="_blank" rel="noreferrer">Live Demo <span>↗</span></a> : <span className="project-private">Private / unavailable</span>}
                     {project.github ? <a className="project-code" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} source code on GitHub`}><GitHubIcon /> Code</a> : <span className="project-code unavailable"><GitHubIcon /> Code unavailable</span>}
                   </div>
                 </div>
