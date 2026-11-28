@@ -127,22 +127,26 @@ export default function Portfolio() {
         </section>
 
         <section id="about" className="section section-shell">
-          <div className="section-heading rev"><p>01 / ABOUT</p><h2>Building at the edge of<br /><span>design &amp; engineering.</span></h2></div>
+          <div className="section-heading rev"><p>01 / ABOUT</p><h2>Building, Learning &amp;<br /><span>Creating with Technology.</span></h2></div>
           <div className="about-grid">
             <div className="about-intro rev">
-              <p>I’m a {PROFILE.role.toLowerCase()} based in {PROFILE.location}, pursuing BSc Computer Science at Pillai College of Art, Commerce and Science, Panvel.</p>
-              <p>I work across responsive interfaces, secure authentication, REST APIs, databases, and mobile applications — from early architecture to a production-ready experience.</p>
+              <p>I’m a Computer Science undergraduate based in {PROFILE.location}, interested in full-stack development, backend systems, databases, AI-powered applications, and solving real-world problems.</p>
+              <p>I enjoy turning practical ideas into complete applications—from responsive product interfaces and REST APIs to database-driven workflows.</p>
               <a className="text-link" href="/Tanish_Chavan_Resume.pdf" download="Tanish_Chavan_Resume.pdf">Download résumé <span>↓</span></a>
             </div>
-            <div className="journey-card rev">
-              <div className="metric"><strong>9.63</strong><span>CGPA / SEM-5</span></div>
-              <div className="metric"><strong>2027</strong><span>Graduation year</span></div>
-              <div className="metric"><strong>2</strong><span>Internships</span></div>
-              <div className="metric"><strong>4</strong><span>Featured projects</span></div>
+            <div className="about-highlights rev">
+              {[['01','Full Stack Development','Modern web applications'],['02','Backend & API Development','Secure, scalable services'],['03','Database-driven Applications','Structured data workflows'],['04','AI-powered Projects','Intelligent product features']].map(([number,title,detail]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{detail}</p></div></article>)}
             </div>
           </div>
+          <div className="education-heading rev"><p>EDUCATION</p><span /></div>
           <div className="education-row rev">
-            {EDUCATION.map((item) => <article key={item.degree}><span>{item.icon}</span><div><p>{item.year}</p><h3>{item.degree}</h3><h4>{item.place}</h4><strong>{item.score}</strong></div></article>)}
+            {EDUCATION.map((item, index) => (
+              <article className="education-card" key={item.degree}>
+                <div className="education-index">0{index + 1}</div>
+                <div className="education-symbol">{item.icon}</div>
+                <div className="education-content"><p>{item.year}</p><h3>{item.degree}</h3><h4>{item.place}</h4><div className="education-badges"><strong>{item.score}</strong>{item.badge && <span>{item.badge}</span>}</div></div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -151,9 +155,9 @@ export default function Portfolio() {
           <div className="experience-list">
             {EXPERIENCE.map((job, index) => (
               <article className="experience-card rev" key={job.company}>
-                <div className="experience-index">0{index + 1}</div>
-                <div className="experience-main"><p>{job.period}</p><h3>{job.role}</h3><h4>{job.company}</h4><ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul></div>
-                <div className="experience-tech">{job.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
+                <div className="experience-index"><span>{job.icon}</span><strong>0{index + 1}</strong></div>
+                <div className="experience-main"><p>{job.period}</p><h3>{job.company}</h3><h4>{job.role}</h4><ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul></div>
+                <div className="experience-tech"><span className="experience-tech-label">STACK</span>{job.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
               </article>
             ))}
           </div>
