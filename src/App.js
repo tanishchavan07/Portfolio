@@ -178,8 +178,14 @@ export default function Portfolio() {
             {PROJECTS.map((project, index) => (
               <article className="project-card rev" key={project.title}>
                 {project.live && <a className="project-card-link" href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live website in a new tab`} />}
-                <div className="project-preview">
-                  <img className="project-preview-image" src={project.preview} alt={`${project.title} application interface preview`} loading="lazy" decoding="async" />
+                <div className={`project-preview${project.previewType === "link" ? " project-preview-fallback" : ""}`}>
+                  {project.previewType === "iframe" ? (
+                    <iframe className="project-preview-frame" src={project.live} title={`${project.title} live website preview`} loading="lazy" scrolling="no" tabIndex="-1" aria-hidden="true" />
+                  ) : (
+                    <a className="project-preview-fallback-link" href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} live project in a new tab`}>
+                      <strong>{project.title}</strong><span>View Live Project ↗</span>
+                    </a>
+                  )}
                   <span className="project-number">0{index + 1}</span>
                 </div>
                 <div className="project-body"><div className="project-title-row"><div><p>{project.subtitle}</p><h3>{project.title}</h3></div><span className="project-status">{project.live ? "LIVE" : "SOURCE"}</span></div>
