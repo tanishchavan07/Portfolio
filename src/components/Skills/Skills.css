@@ -1,0 +1,391 @@
+.skills-orbit {
+  width: 100%;
+}
+
+.skills-orbit__stage {
+  position: relative;
+  width: min(100%, 760px);
+  height: 760px;
+  margin: 0 auto;
+}
+
+.skills-orbit__radar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 314deg, rgba(229, 229, 229, 0.04) 350deg, transparent 360deg);
+  mask-image: radial-gradient(circle, transparent 0 15%, #000 16% 100%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: skills-radar 32s linear infinite;
+}
+
+.skills-orbit__ring {
+  --ring-delay: 0ms;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.skills-orbit__ring::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid rgba(201, 201, 201, 0.25);
+  border-radius: 50%;
+  clip-path: circle(0 at 50% 50%);
+  content: "";
+  pointer-events: none;
+  animation: skills-ring-draw 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--ring-delay) both;
+}
+
+.skills-orbit__ring--inner {
+  --ring-size: 320px;
+  --orbit-radius: -160px;
+  --orbit-duration: 30s;
+  --ring-delay: 0ms;
+}
+
+.skills-orbit__ring--middle {
+  --ring-size: 540px;
+  --orbit-radius: -270px;
+  --orbit-duration: 45s;
+  --ring-delay: 140ms;
+}
+
+.skills-orbit__ring--middle .skills-orbit__rotation {
+  animation-direction: reverse;
+}
+
+.skills-orbit__ring--middle .skills-orbit__spin-counter {
+  animation-direction: reverse;
+}
+
+.skills-orbit__ring--outer {
+  --ring-size: 760px;
+  --orbit-radius: -380px;
+  --orbit-duration: 60s;
+  --ring-delay: 280ms;
+}
+
+.skills-orbit__rotation,
+.skills-orbit__items {
+  position: absolute;
+  inset: 0;
+}
+
+.skills-orbit__rotation {
+  z-index: 2;
+  animation: skills-orbit-turn var(--orbit-duration) linear infinite;
+}
+
+.skills-orbit__rotation::before,
+.skills-orbit__rotation::after {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  box-shadow: 0 0 12px rgba(229, 229, 229, 0.65);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.skills-orbit__rotation::before {
+  top: -3px;
+}
+
+.skills-orbit__rotation::after {
+  bottom: -3px;
+  width: 4px;
+  height: 4px;
+  opacity: 0.65;
+}
+
+.skills-orbit__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-orbit__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: auto;
+  transform: rotate(var(--angle)) translateY(var(--orbit-radius));
+}
+
+.skills-orbit__angle-counter,
+.skills-orbit__spin-counter {
+  display: block;
+}
+
+.skills-orbit__angle-counter {
+  transform: rotate(var(--counter-angle));
+}
+
+.skills-orbit__spin-counter {
+  animation: skills-orbit-counter var(--orbit-duration) linear infinite;
+}
+
+.skills-orbit__pop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  transform: translate(-50%, -50%);
+  animation: skills-badge-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--item-delay) both;
+}
+
+.skills-orbit__badge {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid var(--accent-dim);
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+  color: #e5e5e5;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skills-orbit__icon,
+.skills-orbit__icon svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+
+.skills-orbit__icon svg {
+  fill: currentColor;
+}
+
+.skills-orbit__name {
+  width: max-content;
+  max-width: 108px;
+  color: #e5e5e5;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.skills-orbit__item:hover .skills-orbit__badge {
+  border-color: #e5e5e5;
+  box-shadow: 0 0 22px rgba(229, 229, 229, 0.2);
+  transform: scale(1.12);
+}
+
+.skills-orbit__core {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 124px;
+  height: 124px;
+  place-items: center;
+  border: 1px solid rgba(229, 229, 229, 0.58);
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 0 34px rgba(229, 229, 229, 0.04), inset 0 0 20px rgba(229, 229, 229, 0.03);
+  color: #e5e5e5;
+  transform: translate(-50%, -50%);
+  animation: skills-core-pulse 4s ease-in-out infinite;
+}
+
+.skills-orbit__core span {
+  max-width: 100px;
+  font: 10px var(--mono);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.skills-orbit__mobile-label {
+  display: none;
+}
+
+.skills-orbit__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  max-width: 760px;
+  margin: 26px auto 0;
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.skills-orbit--active .skills-orbit__radar,
+.skills-orbit--active .skills-orbit__rotation,
+.skills-orbit--active .skills-orbit__spin-counter,
+.skills-orbit--active .skills-orbit__core {
+  animation-play-state: paused;
+}
+
+.skills-orbit--active .skills-orbit__core {
+  border-color: #e5e5e5;
+  box-shadow: 0 0 42px rgba(229, 229, 229, 0.04), inset 0 0 22px rgba(229, 229, 229, 0.03);
+}
+
+@keyframes skills-ring-draw {
+  to { clip-path: circle(50% at 50% 50%); }
+}
+
+@keyframes skills-orbit-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes skills-orbit-counter {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes skills-badge-pop {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes skills-core-pulse {
+  50% { box-shadow: 0 0 48px rgba(229, 229, 229, 0.04), inset 0 0 25px rgba(229, 229, 229, 0.03); }
+}
+
+@keyframes skills-radar {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .skills-orbit__stage {
+    display: flex;
+    width: min(100%, 360px);
+    height: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 44px;
+  }
+
+  .skills-orbit__radar,
+  .skills-orbit__core {
+    display: none;
+  }
+
+  .skills-orbit__ring {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    transform: none;
+  }
+
+  .skills-orbit__ring--inner,
+  .skills-orbit__ring--middle,
+  .skills-orbit__ring--outer {
+    --ring-size: 360px;
+    --orbit-radius: -152px;
+  }
+
+  .skills-orbit__ring::after {
+    position: absolute;
+    z-index: 1;
+    inset: 8px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg 314deg, rgba(229, 229, 229, 0.04) 350deg, transparent 360deg);
+    content: "";
+    mask-image: radial-gradient(circle, transparent 0 48%, #000 49% 100%);
+    pointer-events: none;
+    animation: skills-radar 32s linear infinite;
+  }
+
+  .skills-orbit__mobile-label {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 76%;
+    color: var(--muted);
+    font: 9px var(--mono);
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+    transform: translate(-50%, -50%);
+  }
+
+  .skills-orbit__legend {
+    gap: 9px 16px;
+    margin-top: 24px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 399px) {
+  .skills-orbit__ring--inner,
+  .skills-orbit__ring--middle,
+  .skills-orbit__ring--outer {
+    --ring-size: calc(100vw - 40px);
+    --orbit-radius: calc(48px - 50vw);
+  }
+
+  .skills-orbit__stage {
+    gap: 44px;
+  }
+
+  .skills-orbit__badge {
+    width: 48px;
+    height: 48px;
+  }
+
+  .skills-orbit__name {
+    width: 56px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-orbit__radar,
+  .skills-orbit__ring,
+  .skills-orbit__ring::before,
+  .skills-orbit__rotation,
+  .skills-orbit__spin-counter,
+  .skills-orbit__pop,
+  .skills-orbit__core,
+  .skills-orbit__ring::after {
+    animation: none;
+  }
+
+  .skills-orbit__ring {
+    clip-path: none;
+  }
+
+  .skills-orbit__ring::before {
+    clip-path: none;
+  }
+
+  .skills-orbit__pop {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .skills-orbit__badge {
+    transition: none;
+  }
+}

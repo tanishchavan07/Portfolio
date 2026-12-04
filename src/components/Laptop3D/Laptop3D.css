@@ -1,0 +1,40 @@
+.l3d-root{position:relative;width:100%;max-width:900px;margin:0 auto;aspect-ratio:900/650;overflow:hidden;font-family:'DM Mono',ui-monospace,Menlo,monospace;color:#f5f5f5}
+:where(.l3d-root *){box-sizing:border-box;margin:0;padding:0}
+.l3d-canvas{position:absolute;left:0;top:0;width:900px;height:650px;transform-origin:top left}
+.l3d-stage{height:650px;display:grid;place-items:center;perspective:1400px;position:relative}
+.l3d-fit{width:520px;height:420px;scale:1.25;position:relative;transform-style:preserve-3d;}
+.l3d-float{position:absolute;inset:0;transform-style:preserve-3d;animation:l3d-float 6s ease-in-out infinite}
+.l3d-laptop{position:absolute;left:50px;top:300px;width:420px;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-22deg)}
+.l3d-base,.l3d-lid{position:absolute;left:0;width:420px;height:280px;transform-style:preserve-3d}
+.l3d-base{top:-140px;transform:rotateX(90deg);background:linear-gradient(#262628,#3a3a3d);border:1px solid #5a5a5e;border-radius:14px;}
+.l3d-under{position:absolute;inset:0;background:#141414;border-radius:14px;transform:translateZ(-12px)}
+.l3d-front{position:absolute;left:10px;right:10px;top:100%;height:12px;background:linear-gradient(#77777c,#242426);transform-origin:top;transform:rotateX(-90deg)}
+.l3d-side{position:absolute;top:10px;bottom:10px;width:12px;background:#333336}
+.l3d-side.l3d-l{left:0;transform-origin:left;transform:rotateY(90deg)}
+.l3d-side.l3d-r{right:0;transform-origin:right;transform:rotateY(-90deg)}
+.l3d-keys{transform:translateZ(1.5px);position:absolute;left:22px;right:22px;top:22px;display:grid;gap:5px;padding:7px;background:#161617;border-radius:7px}
+.l3d-row{display:flex;gap:5px}
+.l3d-row i{flex:1;height:21px;background:#2b2b2e;border-radius:3px;border-bottom:2px solid #0b0b0b}
+.l3d-row i.l3d-space{flex:5}
+.l3d-row i.l3d-hit{background:#d8d8d8;box-shadow:0 0 12px #fff}
+.l3d-pad{transform:translateZ(1.5px);position:absolute;left:140px;bottom:14px;width:140px;height:78px;border:1px solid #606065;border-radius:7px;background:#303033}
+.l3d-lid{top:-280px;transform-origin:50% 100%;transform:translateZ(-140px) rotateX(-90deg);animation:l3d-open 2.2s .5s cubic-bezier(.2,.8,.2,1) forwards}
+.l3d-face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden}
+.l3d-screen{background:#050505;border:1px solid #6a6a6f;padding:11px}
+.l3d-display{height:100%;background:radial-gradient(circle at 50% 0,#222,#0c0c0c 75%);border-radius:5px;overflow:hidden;position:relative}
+.l3d-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid #2c2c2c;font-size:10px;color:#999;align-items:center}
+.l3d-bar b{width:7px;height:7px;border-radius:50%;background:#666}
+.l3d-bar b:first-child{background:#ddd}
+.l3d-bar span{margin-left:8px;letter-spacing:1px}
+.l3d-root pre{font-family:inherit;font-size:13px;line-height:1.25;margin:0;color:#f5f5f5;padding:14px 16px;white-space:pre-wrap}
+.l3d-root pre:after{content:'\2588';animation:l3d-blink 1s steps(1) infinite}
+.l3d-display:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.08),transparent 38%)}
+.l3d-back{transform:rotateY(180deg);background:linear-gradient(135deg,#4a4a4e,#202022);display:grid;place-items:center;font-size:34px;color:#ddd}
+.l3d-shadow{transform:translateZ(-400px) scale(1.28);position:absolute;left:60px;top:385px;width:400px;height:30px;border-radius:50%;background:#000;filter:blur(18px);animation:l3d-shadow 6s ease-in-out infinite}
+.l3d-chip{transform:translateZ(240px) scale(.82);position:absolute;padding:8px 12px;font-size:11px;background:#1f1f1f;border:1px solid #3a3a3a;border-radius:6px;animation:l3d-float 5s ease-in-out infinite}
+.l3d-note{position:absolute;bottom:12px;width:100%;text-align:center;font-size:11px;color:#888}
+@keyframes l3d-open{to{transform:translateZ(-140px) rotateX(-8deg)}}
+@keyframes l3d-float{50%{translate:0 -14px}}
+@keyframes l3d-shadow{50%{scale:.88;opacity:.6}}
+@keyframes l3d-blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.l3d-float,.l3d-chip,.l3d-shadow{animation:none}.l3d-lid{animation-duration:.01s;animation-delay:0s}}

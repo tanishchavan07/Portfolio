@@ -10,7 +10,7 @@ export default function WebGLField() {
     const gl = canvas.getContext("webgl", { antialias: true, alpha: true });
     if (!gl) return undefined;
 
-    let running = true;
+    let running = !document.hidden;
     let raf = 0;
     let width = 0;
     let height = 0;
@@ -41,11 +41,11 @@ export default function WebGLField() {
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(`Program linking failed: ${gl.getProgramInfoLog(program)}`);
       gl.useProgram(program);
 
-      const particleCount = window.innerWidth < 768 ? 180 : window.innerWidth < 1024 ? 340 : 500;
+      const particleCount = window.innerWidth < 768 ? 96 : window.innerWidth < 1024 ? 260 : 500;
       const positions = new Float32Array(particleCount * 3);
       const sizes = new Float32Array(particleCount);
       const colors = new Float32Array(particleCount * 3);
-      const palette = [[0,.83,1],[.48,.23,.93],[0,1,.62],[1,.42,.21]];
+      const palette = [[.92,.92,.92],[.72,.72,.72],[1,1,1],[.45,.45,.45]];
       for (let i = 0; i < particleCount; i += 1) {
         positions[i * 3] = (Math.random() - .5) * 4;
         positions[i * 3 + 1] = (Math.random() - .5) * 4;
@@ -114,7 +114,7 @@ export default function WebGLField() {
         gl.uniformMatrix4fv(mvpLocation, false, multiply(projection, multiply(view, model)));
         gl.uniform1f(timeLocation, time);
         gl.drawArrays(gl.POINTS, 0, particleCount);
-        raf = requestAnimationFrame(draw);
+        if (running) raf = requestAnimationFrame(draw);
       }
 
       resize();
@@ -140,5 +140,5 @@ export default function WebGLField() {
     }
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" style={{ position:"fixed", inset:0, zIndex:0, pointerEvents:"none", width:"100vw", height:"100vh", opacity:.55 }} />;
+  return <canvas ref={canvasRef} aria-hidden="true" style={{ position:"fixed", inset:0, zIndex:0, pointerEvents:"none", width:"100vw", height:"100vh", opacity:.32 }} />;
 }

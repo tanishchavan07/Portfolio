@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">TC</title>
-  <rect width="64" height="64" rx="14" fill="#050505"/>
-  <path d="M11 19h23M22.5 19v27" fill="none" stroke="#f4f4f1" stroke-linecap="round" stroke-width="6"/>
-  <path d="M54 24c-3-3.5-6.1-5-10-5-8 0-13 5.3-13 13s5 13 13 13c4 0 7.3-1.6 10-4.8" fill="none" stroke="#56d6ff" stroke-linecap="round" stroke-width="6"/>
+  <rect width="64" height="64" rx="14" fill="#161616"/>
+  <path d="M11 19h23M22.5 19v27" fill="none" stroke="#f4f4f4" stroke-linecap="round" stroke-width="6"/>
+  <path d="M54 24c-3-3.5-6.1-5-10-5-8 0-13 5.3-13 13s5 13 13 13c4 0 7.3-1.6 10-4.8" fill="none" stroke="#c9c9c9" stroke-linecap="round" stroke-width="6"/>
 </svg>
