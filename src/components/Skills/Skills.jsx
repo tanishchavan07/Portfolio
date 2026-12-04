@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CONTENT, SKILL_ICONS, SKILLS } from "../../data/portfolio";
 import { siCss, siDart, siExpress, siFlutter, siGit, siGithub, siHtml5, siJavascript, siMongodb, siMysql, siNextdotjs, siNodedotjs, siOpenapiinitiative, siPostgresql, siPostman, siPython, siReact, siRender, siSupabase, siTailwindcss, siVercel, siVscodium } from "simple-icons";
+import { DatabaseModel, ServerRack } from "../Objects3D/Objects3D";
 import SectionHeading from "../SectionHeading";
 import "./Skills.css";
 
@@ -109,18 +110,26 @@ export default function Skills() {
         accent={CONTENT.skills.titleAccent}
         subtitle={CONTENT.skills.subtitle}
       />
-      <div className={orbitClassName}>
-        <div className="skills-orbit__stage">
-          <span className="skills-orbit__radar" aria-hidden="true" />
-          {skillRings.map((ring) => (
-            <SkillRing key={ring.id} ring={ring} activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
-          ))}
-          <div className="skills-orbit__core" aria-live="polite">
-            <span>{activeCategory || "MY STACK"}</span>
+      <div className="skills-showcase">
+        <div className="skills-showcase__model skills-showcase__model--database model-wrapper">
+          <DatabaseModel />
+        </div>
+        <div className={orbitClassName}>
+          <div className="skills-orbit__stage">
+            <span className="skills-orbit__radar" aria-hidden="true" />
+            {skillRings.map((ring) => (
+              <SkillRing key={ring.id} ring={ring} activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
+            ))}
+            <div className="skills-orbit__core" aria-live="polite">
+              <span>{activeCategory || "MY STACK"}</span>
+            </div>
+          </div>
+          <div className="skills-orbit__legend" aria-label="Orbit ring categories">
+            {skillRings.map((ring) => <span key={ring.id}>{ring.legend}</span>)}
           </div>
         </div>
-        <div className="skills-orbit__legend" aria-label="Orbit ring categories">
-          {skillRings.map((ring) => <span key={ring.id}>{ring.legend}</span>)}
+        <div className="skills-showcase__model skills-showcase__model--server model-wrapper">
+          <ServerRack />
         </div>
       </div>
     </section>

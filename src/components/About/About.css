@@ -1,7 +1,9 @@
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: auto auto;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    "intro phone"
+    "location location";
   gap: 12px;
 }
 
@@ -54,8 +56,7 @@
 }
 
 .about-card--intro {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-area: intro;
   min-height: 320px;
   padding: 27px;
 }
@@ -74,6 +75,10 @@
   font-size: 12px;
 }
 
+.about-card__resume {
+  margin-top: 22px;
+}
+
 .about-card__index {
   position: absolute;
   right: 24px;
@@ -82,52 +87,29 @@
   font: 28px var(--mono);
 }
 
-.about-card--grade {
-  min-height: 154px;
+.about-phone {
+  grid-area: phone;
+  width: 100%;
+  min-width: 0;
+  max-width: 300px;
+  min-height: min(520px, 62vh);
+  justify-self: center;
 }
 
-.about-card__grade {
-  margin-top: 20px;
-  color: var(--text);
-  font-size: 42px;
-  font-weight: 700;
-  letter-spacing: -0.07em;
-  line-height: 1;
+.about-card--location {
+  grid-area: location;
+  width: 100%;
+  min-width: 0;
+  min-height: 126px;
 }
 
-.about-card__grade span {
-  margin-left: 4px;
-  color: var(--accent-dim);
-  font: 11px var(--mono);
-  letter-spacing: 0;
-}
-
-.about-card--grade > p,
-.about-card--location > p,
-.about-card--focus > p {
+.about-card--location > p {
   margin: 7px 0 0;
   color: var(--muted);
   font: 9px var(--mono);
 }
 
-.about-card__meter {
-  height: 2px;
-  margin-top: 17px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.about-card__meter i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--accent);
-  transform-origin: left center;
-  transition: transform 0.1s linear;
-}
-
-.about-card--location h3,
-.about-card--focus h3 {
+.about-card--location h3 {
   margin: 19px 0 0;
   font-size: 19px;
   letter-spacing: -0.04em;
@@ -145,102 +127,22 @@
   background: radial-gradient(circle at 75% 75%, rgba(201, 201, 201, 0.04), transparent 58%);
 }
 
-.about-card--focus {
-  grid-column: 3;
-}
-
-.about-card__focus-mark {
-  display: block;
-  margin-top: 20px;
-  color: var(--accent);
-  font: 8px var(--mono);
-  letter-spacing: 0.1em;
-}
-
-.about-card--education {
-  grid-column: 4;
-  grid-row: 1 / span 2;
-  padding: 21px 17px;
-}
-
-.about-education-list {
-  display: grid;
-  margin-top: 24px;
-}
-
-.about-education {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 8px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-
-.about-education__index {
-  padding-top: 2px;
-  color: var(--accent);
-  font: 8px var(--mono);
-}
-
-.about-education h3 {
-  margin: 0;
-  color: var(--text);
-  font-size: 11px;
-  line-height: 1.4;
-}
-
-.about-education p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 9px;
-  line-height: 1.55;
-}
-
-.about-education__year {
-  grid-column: 2;
-  color: var(--accent-dim);
-  font: 8px var(--mono);
-}
-
 @media (max-width: 900px) {
   .about-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "phone"
+      "location";
+    row-gap: 24px;
   }
 
-  .about-card--intro {
-    grid-column: span 2;
-    grid-row: auto;
-  }
-
-  .about-card--education {
-    grid-column: span 2;
-    grid-row: auto;
-  }
-
-  .about-card--focus {
-    grid-column: auto;
-  }
-
-  .about-education {
-    grid-template-columns: 30px minmax(0, 1fr) auto;
-  }
-
-  .about-education__year {
-    grid-column: 3;
-    grid-row: 1;
-    align-self: center;
-  }
 }
 
 @media (max-width: 560px) {
   .about-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
-  }
-
-  .about-card--intro,
-  .about-card--education {
-    grid-column: auto;
+    column-gap: 9px;
+    row-gap: 24px;
   }
 
   .about-card--intro {
@@ -255,11 +157,5 @@
 
   .about-card--intro p + p {
     font-size: 11px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-card__meter i {
-    transition: none;
   }
 }

@@ -1,11 +1,19 @@
+.contact-model {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 760 / 440;
+}
+
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: 42px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
 }
 
 .contact-copy {
+  display: grid;
+  gap: 14px;
   min-width: 0;
 }
 
@@ -135,10 +143,16 @@
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .contact-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
+  }
+
+  .contact-model {
+    max-width: 760px;
+    min-height: min(440px, 62vh);
+    justify-self: center;
   }
 }
 

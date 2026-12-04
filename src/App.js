@@ -9,6 +9,7 @@ import Hero from "./components/Hero/Hero";
 import Navbar from "./components/Navbar/Navbar";
 import Projects from "./components/Projects/Projects";
 import Skills from "./components/Skills/Skills";
+import { ScrollMouse } from "./components/Objects3D/Objects3D";
 import WebGLField from "./components/WebGLField/WebGLField";
 import useSmoothScroll from "./hooks/useSmoothScroll";
 
@@ -22,6 +23,7 @@ export default function App() {
     <div className="portfolio">
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <WebGLField />
+      <ScrollMouse />
       <div className="system-grid" aria-hidden="true" />
       {!loaderComplete && <BootLoader onComplete={() => setLoaderComplete(true)} />}
       <Navbar />
